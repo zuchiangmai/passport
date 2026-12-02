@@ -61,7 +61,8 @@ function page(location: PageLocation, title: string, query: string, content: str
   .passport-card button.link:disabled{color:var(--muted);text-decoration:none;opacity:1;cursor:default}
   .center{text-align:center}
   .offer{text-align:center}
-  .offer .mark{width:40px;height:40px;color:#005040}
+  .offer .badge{display:grid;place-items:center;width:60px;height:60px;margin:4px auto 10px;border-radius:18px;background:#dff5ea;color:#005040}
+  .offer .badge .mark{width:32px;height:32px}
   .offer h2{font-size:20px;margin:8px 0 6px}
   .offer p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
   .note{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55}
@@ -182,13 +183,13 @@ export function afterLoginTarget(configured?: string) {
   return value && isHttpUrl(value) ? value : "";
 }
 
-const passkeyMark = `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 2a5.5 5.5 0 0 0-5.4 6.6L2 15.7V20h4.3v-2.2H8.5v-2.2h2.2l2.2-2.2A5.5 5.5 0 1 0 14.5 2zm1.8 4.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></svg>`;
+const passkeyMark = `<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="16.5" r="5"/><path d="M11 13 21 3M17.5 6.5l3 3M14.5 9.5l2.5 2.5"/></svg>`;
 
 /** Shown once a user is signed in by another method and has no passkey yet. */
 function passkeyOffer(copy: (typeof pageCopy)[Language], hidden: boolean) {
   return `
 <section id="passkey-offer" class="offer"${hidden ? " hidden" : ""}>
-  ${passkeyMark}
+  <div class="badge">${passkeyMark}</div>
   <h2>${copy.offerTitle}</h2>
   <p>${copy.offerBody}</p>
   <div class="actions">
